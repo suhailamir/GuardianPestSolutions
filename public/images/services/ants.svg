@@ -1,0 +1,17 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="antsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#bbf7d0" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="48" fill="url(#antsGradient)" />
+  <g fill="none" stroke="#047857" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 200c30-60 90-60 120 0" />
+    <path d="M160 210c20 30 60 30 80 0" />
+    <path d="M175 180l-35-40" />
+    <path d="M225 180l35-40" />
+    <path d="M175 220l-35 40" />
+    <path d="M225 220l35 40" />
+  </g>
+</svg>

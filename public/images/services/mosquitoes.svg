@@ -1,0 +1,17 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mosquitoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cffafe" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="48" fill="url(#mosquitoGradient)" />
+  <g fill="none" stroke="#0e7490" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 150c-12 0-22 10-22 22s10 22 22 22 22-10 22-22-10-22-22-22z" />
+    <path d="M200 194v84" />
+    <path d="M200 210l-50-30" />
+    <path d="M200 210l50-30" />
+    <path d="M200 230l-42 60" />
+    <path d="M200 230l42 60" />
+  </g>
+</svg>
