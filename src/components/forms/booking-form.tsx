@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { bookingSchema, type BookingFormValues } from "@/lib/validation";
 import { serviceCatalogue } from "@/data/services";
@@ -20,7 +20,7 @@ export function BookingForm() {
   const [message, setMessage] = useState<string>("");
 
   const form = useForm<BookingFormValues>({
-    resolver: zodResolver(bookingSchema),
+    resolver: zodResolver(bookingSchema) as Resolver<BookingFormValues>,
     defaultValues: {
       serviceSlug: serviceCatalogue[0]?.slug ?? "ants",
       preferredDate: format(new Date(), "yyyy-MM-dd"),

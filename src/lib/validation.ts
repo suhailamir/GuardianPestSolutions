@@ -14,7 +14,7 @@ export const bookingSchema = z.object({
   preferredDate: z.string().min(1, "Select a preferred date"),
   preferredWindow: z.string().min(1, "Select a time window"),
   additionalNotes: z.string().optional(),
-  allowSms: z.boolean().optional().default(false),
+  allowSms: z.boolean().default(false),
 });
 
 export type BookingFormValues = z.infer<typeof bookingSchema>;

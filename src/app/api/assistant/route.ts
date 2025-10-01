@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import type { ResponseInput, ResponseInputMessageContentList, EasyInputMessage } from "openai/resources/responses/responses";
 import { assistantMessageSchema } from "@/lib/validation";
 import { serviceCatalogue } from "@/data/services";
 import { pricingTiers } from "@/data/pricing";
@@ -35,9 +36,9 @@ export async function POST(request: Request) {
   const messages = parseResult.data.messages;
   const imageAttachment = parseResult.data.image;
 
-  const input = messages.map((message, index) => {
-    const content: Array<{ type: string; text?: string; image_base64?: string; media_type?: string }> = [
-      { type: "text", text: message.content },
+  const formattedMessages: ResponseInput = messages.map((message, index) => {
+    const content: ResponseInputMessageContentList = [
+      { type: "input_text", text: message.content },
     ];
 
     const isLastUserMessage =
@@ -46,18 +47,27 @@ export async function POST(request: Request) {
     if (isLastUserMessage && imageAttachment) {
       content.push({
         type: "input_image",
-        image_base64: imageAttachment.base64,
-        media_type: imageAttachment.mimeType,
+        image_url: `data:${imageAttachment.mimeType};base64,${imageAttachment.base64}`,
+        detail: "auto",
       });
     }
 
-    return {
+    const formatted: EasyInputMessage = {
       role: message.role,
       content,
+      type: "message",
     };
+
+    return formatted;
   });
 
-  input.unshift({ role: "system", content: [{ type: "text", text: systemPrompt }] });
+  const systemMessage: EasyInputMessage = {
+    role: "system",
+    content: [{ type: "input_text", text: systemPrompt }],
+    type: "message",
+  };
+
+  const input: ResponseInput = [systemMessage, ...formattedMessages];
 
   try {
     const response = await client.responses.create({
